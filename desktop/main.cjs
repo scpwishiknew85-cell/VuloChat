@@ -1,0 +1,3 @@
+const {app,BrowserWindow,shell}=require('electron');const path=require('node:path');
+function create(){const w=new BrowserWindow({width:1440,height:900,minWidth:360,minHeight:600,backgroundColor:'#111318',webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true}});if(!app.isPackaged)w.loadURL('http://localhost:5173');else w.loadFile(path.join(__dirname,'../dist/index.html'));w.webContents.setWindowOpenHandler(({url})=>{if(url.startsWith('https://'))shell.openExternal(url);return{action:'deny'};});}
+app.whenReady().then(()=>{create();app.on('activate',()=>{if(!BrowserWindow.getAllWindows().length)create();});});app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit();});
