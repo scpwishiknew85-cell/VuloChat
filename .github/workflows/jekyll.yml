@@ -1,7 +1,7 @@
-name: VuloChat website
+name: VuloChat website build (legacy)
 on:
   push:
-    branches: ["main"]
+    branches: ["disabled-legacy-deploy"]
   workflow_dispatch:
 permissions:
   contents: read
