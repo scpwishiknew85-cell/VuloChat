@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js';
 import './style.css';
 const $=s=>document.querySelector(s), app=$('#app'), BASE=import.meta.env.BASE_URL||'./', icon=BASE+'icons/vulochat.svg';
-const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
+const url=import.meta.env.VITE_SUPABASE_URL||'https://wkvicuxbnrqeazfdkbcf.supabase.co',key=import.meta.env.VITE_SUPABASE_ANON_KEY||'sb_publishable_MbxtGNMfjN2nk8WkadmMYg_wSoEgZM7';
 let db,user,profile,servers=[],channels=[],messages=[],dms=[],server=null,channel=null,activeDM=null,sub,dmSub;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(s){let t=$('#toast');if(t){t.textContent=s;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200);}}
